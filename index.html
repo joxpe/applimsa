@@ -3,146 +3,314 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#003153">
   <title>Menú LIMSA</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%230ea5e9%27/%3E%3Ctext x=%2732%27 y=%2742%27 font-size=%2734%27 text-anchor=%27middle%27 fill=%27white%27 font-family=%27Arial,sans-serif%27%3EL%3C/text%3E%3C/svg%3E">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23003153'/%3E%3Ctext x='32' y='44' font-size='40' text-anchor='middle' fill='white' font-family='Arial,sans-serif' font-weight='700'%3EL%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <style>
+    :root {
+      color-scheme: light;
+      --limsa-navy: #003153;
+      --limsa-blue: #0075a3;
+      --limsa-deep-blue: #174f8c;
+      --limsa-red: #e43333;
+      --ink: #17364c;
+      --muted: #667d8d;
+      --page: #eef4f8;
+      --surface: #ffffff;
+      --line: #dde7ed;
+      --shadow: 0 8px 24px rgba(0, 49, 83, 0.08);
+    }
+
     * {
       box-sizing: border-box;
     }
 
     body {
-      margin: 0;
-      font-family: 'Inter', sans-serif;
-      background: linear-gradient(135deg, #0f172a, #1e293b);
-      color: white;
       min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 24px;
+      margin: 0;
+      padding: 36px 18px 24px;
+      font-family: 'Inter', sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(0, 117, 163, 0.09), transparent 42rem),
+        var(--page);
     }
 
     .container {
+      width: min(100%, 680px);
+      margin: 0 auto;
       text-align: center;
-      width: 100%;
-      max-width: 560px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .brand-logo {
+      display: block;
+      width: min(238px, 72vw);
+      height: auto;
+      margin-bottom: 10px;
+      object-fit: contain;
     }
 
     h1 {
-      margin: 0 0 30px;
-      font-weight: 600;
-      font-size: 2rem;
-      letter-spacing: 0.5px;
+      margin: 0;
+      color: var(--limsa-navy);
+      font-size: 1.8rem;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+    }
+
+    .brand-rule {
+      width: 46px;
+      height: 3px;
+      margin-top: 13px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--limsa-blue) 0 76%, var(--limsa-red) 76% 100%);
     }
 
     .menu {
       display: grid;
-      gap: 16px;
+      gap: 12px;
+      text-align: left;
     }
 
     .card {
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.08);
-      border-radius: 18px;
-      padding: 22px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      min-height: 78px;
+      padding: 14px 17px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+      color: var(--ink);
       text-decoration: none;
-      color: white;
-      font-size: 18px;
-      font-weight: 500;
-      transition: all 0.25s ease;
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      box-shadow: 0 8px 24px rgba(0,0,0,0.28);
-      display: block;
+      box-shadow: var(--shadow);
+      transition: border-color 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
     }
 
     .card:hover {
-      transform: translateY(-4px) scale(1.01);
-      background: rgba(255,255,255,0.12);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+      transform: translateY(-2px);
+      border-color: rgba(0, 117, 163, 0.42);
+      background: #fbfdfe;
+      box-shadow: 0 12px 28px rgba(0, 49, 83, 0.12);
+    }
+
+    .card:focus-visible {
+      outline: 3px solid rgba(0, 117, 163, 0.3);
+      outline-offset: 3px;
     }
 
     .icon {
-      font-size: 28px;
-      margin-bottom: 10px;
-      display: block;
+      display: grid;
+      flex: 0 0 46px;
+      width: 46px;
+      height: 46px;
+      place-items: center;
+      border-radius: 13px;
+      background: #eef4f8;
+      font-size: 24px;
+    }
+
+    .card-copy {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      gap: 4px;
+      min-width: 0;
+    }
+
+    .card-title {
+      color: var(--limsa-navy);
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
     }
 
     .subtitle {
-      margin-top: 6px;
+      color: var(--muted);
       font-size: 13px;
-      font-weight: 300;
-      opacity: 0.8;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .card-arrow {
+      flex: 0 0 auto;
+      color: var(--limsa-blue);
+      font-size: 20px;
+      line-height: 1;
     }
 
     footer {
-      margin-top: 26px;
+      margin-top: 25px;
+      color: var(--muted);
       font-size: 12px;
-      opacity: 0.65;
     }
 
     @media (max-width: 480px) {
+      body {
+        padding: 24px 14px 20px;
+      }
+
+      .brand {
+        margin-bottom: 22px;
+      }
+
+      .brand-logo {
+        width: min(220px, 72vw);
+      }
+
       h1 {
-        font-size: 1.7rem;
+        font-size: 1.55rem;
+      }
+
+      .menu {
+        gap: 10px;
       }
 
       .card {
-        padding: 18px;
-        font-size: 16px;
+        gap: 12px;
+        min-height: 72px;
+        padding: 12px;
+        border-radius: 14px;
+      }
+
+      .icon {
+        flex-basis: 42px;
+        width: 42px;
+        height: 42px;
+        font-size: 22px;
+      }
+
+      .card-title {
+        font-size: 15px;
+      }
+
+      .subtitle {
+        font-size: 12px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
       }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>📊 Menú LIMSA</h1>
+  <main class="container">
+    <header class="brand">
+      <img class="brand-logo" src="limsa-logo.png" alt="LIMSA — Donde compra toda la gente" width="384" height="123">
+      <h1>Menú LIMSA</h1>
+      <span class="brand-rule" aria-hidden="true"></span>
+    </header>
 
-    <div class="menu">
-      <a class="card" href="https://joxpe.github.io/UbicacionesQR/main.html" target="_blank">
-        <span class="icon">📍</span>
-        Ubicaciones QR
-        <div class="subtitle">Consulta y gestión de ubicaciones</div>
+    <nav class="menu" aria-label="Aplicaciones LIMSA">
+      <a class="card" href="https://joxpe.github.io/UbicacionesQR/main.html" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">📍</span>
+        <span class="card-copy">
+          <span class="card-title">Ubicaciones QR</span>
+          <span class="subtitle">Consulta y gestión de ubicaciones</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="card" href="https://joxpe.github.io/reportes/generador_reportes_kardex.html" target="_blank">
-        <span class="icon">📈</span>
-        Generador de Reportes
-        <div class="subtitle">Reportes y kardex</div>
+      <a class="card" href="https://ubicaciones.limsa.mx/login.php" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="26" height="26" fill="currentColor" focusable="false">
+            <path fill-rule="evenodd" d="M3 3h11v11H3zm3 3v5h5V6zM19 3h10v11H19zm3 3v5h5V6zM3 19h11v10H3zm3 3v4h5v-4z" />
+            <path d="M17 17h4v4h-4zm6 0h6v3h-6zm-6 6h3v6h-3zm5-1h3v3h-3zm5 3h2v4h-2zm-2-5h4v2h-4z" />
+          </svg>
+        </span>
+        <span class="card-copy">
+          <span class="card-title">LIMSA - Códigos QR y Logística</span>
+          <span class="subtitle">Gestión de códigos QR y ubicaciones</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="card" href="https://joxpe.github.io/generador_demanda/generador_reportes_demanda.html" target="_blank">
-        <span class="icon">📊</span>
-        Generador de Demanda
-        <div class="subtitle">Reportes de demanda</div>
+      <a class="card" href="https://joxpe.github.io/reportes/generador_reportes_kardex.html" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">📈</span>
+        <span class="card-copy">
+          <span class="card-title">Generador de Reportes</span>
+          <span class="subtitle">Reportes y kardex</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="card" href="https://jorgealbertopedrozac-spec.github.io/bitacora-reparto/index_bitacora.html" target="_blank">
-        <span class="icon">🚚</span>
-        Bitácora de Reparto
-        <div class="subtitle">Registro y seguimiento de repartos</div>
+      <a class="card" href="https://joxpe.github.io/generador_demanda/generador_reportes_demanda.html" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">📊</span>
+        <span class="card-copy">
+          <span class="card-title">Generador de Demanda</span>
+          <span class="subtitle">Reportes de demanda</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="card" href="https://joxpe.github.io/Vacaciones-Limsa/index.html" target="_blank">
-        <span class="icon">🌴</span>
-        Vacaciones LIMSA
-        <div class="subtitle">Gestión de vacaciones</div>
+      <a class="card" href="http://192.168.201.13/php/semaforo" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">🚦</span>
+        <span class="card-copy">
+          <span class="card-title">Semáforo de Abastecimiento</span>
+          <span class="subtitle">Consulta el estado del abastecimiento</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="card" href="https://jorgealbertopedrozac-spec.github.io/rh/" target="_blank">
-        <span class="icon">👥</span>
-        Recursos Humanos
-        <div class="subtitle">Módulo de RH</div>
+      <a class="card" href="https://jorgealbertopedrozac-spec.github.io/bitacora-reparto/index_bitacora.html" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">🚚</span>
+        <span class="card-copy">
+          <span class="card-title">Bitácora de Reparto</span>
+          <span class="subtitle">Registro y seguimiento de repartos</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
       </a>
 
-      <a class="card" href="https://jorgealbertopedrozac-spec.github.io/auditoria-bodegas/index.html" target="_blank">
-        <span class="icon">🏭</span>
-        Auditoría de Bodegas
-        <div class="subtitle">Control y revisión de bodegas</div>
+      <a class="card" href="https://joxpe.github.io/Vacaciones-Limsa/index.html" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">🌴</span>
+        <span class="card-copy">
+          <span class="card-title">Vacaciones LIMSA</span>
+          <span class="subtitle">Gestión de vacaciones</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
       </a>
-    </div>
+
+      <a class="card" href="https://jorgealbertopedrozac-spec.github.io/rh/" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">👥</span>
+        <span class="card-copy">
+          <span class="card-title">Recursos Humanos</span>
+          <span class="subtitle">Módulo de RH</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card" href="https://jorgealbertopedrozac-spec.github.io/auditoria-bodegas/index.html" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">🏭</span>
+        <span class="card-copy">
+          <span class="card-title">Auditoría de Bodegas</span>
+          <span class="subtitle">Control y revisión de bodegas</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+
+      <a class="card" href="https://pushiness-animating-possible.ngrok-free.dev/login.php" target="_blank" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true">📄</span>
+        <span class="card-copy">
+          <span class="card-title">Causas 14</span>
+          <span class="subtitle">Documentos</span>
+        </span>
+        <span class="card-arrow" aria-hidden="true">↗</span>
+      </a>
+    </nav>
 
     <footer>LIMSA © 2026</footer>
-  </div>
+  </main>
 </body>
 </html>
